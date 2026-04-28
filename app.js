@@ -16,7 +16,13 @@ app.post('/users',async (req,res)=>{
 
     const base = 10;
     const passwordhash=await  bcrypt.hashSync(password,base)
+    con.query(sql,(err)=>{
+        if(err){
+            return err;
+        }
+    })
 })   
+//adding patient
 con.connect((err)=>{
     if(err) throw err;
     console.log("connected to  database");
